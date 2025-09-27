@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerConnect - Anonymous Peer Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #6C5CE7;
+            --secondary-color: #74b9ff;
+            --dark-color: #2d3436;
+            --radius-xl: 20px;
+            --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.1);
+            --font-family: 'Inter', sans-serif;
+        }
+        
+        /* --- Base Layout & Background --- */
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: var(--dark-color);
+            overflow-x: hidden;   /* allow vertical scrolling */
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* so margin-top works */
+            text-align: center;
+            scroll-behavior: smooth;
+        }
+
+        /* Beautify Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f3f4;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #5a4ed1, #5dafff);
+        }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-color) #f1f3f4; /* Firefox */
+        }
+
+        .background-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(116, 185, 255, 0.1));
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+        .shape.s1 { width: 200px; height: 200px; top: 5%; left: 10%; animation-delay: 0s; }
+        .shape.s2 { width: 120px; height: 120px; top: 60%; left: 80%; animation-delay: 5s; }
+        .shape.s3 { width: 160px; height: 160px; top: 45%; left: 5%; animation-delay: 10s; }
+        .shape.s4 { width: 100px; height: 100px; top: 20%; right: 15%; animation-delay: 15s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+        }
+
+        /* --- Main Content Container --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 580px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem 3rem;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 1s ease-out;
+            margin-top: 40px; /* added margin */
+        }
+
+        /* --- Header: Logo & Subtitle --- */
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(108, 92, 231, 0.3));
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 2.5rem;
+            color: #6c757d;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 15px;
+            font-weight: 500;
+            color: var(--dark-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f3f4;
+        }
+        
+        .feature:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.15);
+        }
+
+        .feature-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            background: rgba(108, 92, 231, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* --- Call to Action Button --- */
+        .start-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 0;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(108, 92, 231, 0.4);
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        /* --- Privacy Note --- */
+        .privacy-note {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            line-height: 1.6;
+            text-align: left;
+            border: 1px solid #e9ecef;
+        }
+
+        .privacy-note strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark-color);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .privacy-note i {
+            color: var(--primary-color);
+            background: rgba(108, 92, 231, 0.1);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Stats Section --- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(108, 92, 231, 0.05);
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 576px) {
+            .container { 
+                padding: 2.5rem 2rem; 
+                margin: 15px; 
+                max-width: 90%;
+                margin-top: 20px;
+            }
+            .logo { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .start-btn { padding: 16px 0; font-size: 1.1rem; }
+            .stats { grid-template-columns: 1fr; gap: 1.2rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Background Shapes -->
+    <div class="background-shapes">
+        <div class="shape s1"></div>
+        <div class="shape s2"></div>
+        <div class="shape s3"></div>
+        <div class="shape s4"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-user-friends"></i>
+            PeerConnect
+        </div>
+        <div class="subtitle">Anonymous peer support, built for students</div>
+
+        <!-- Quick Stats -->
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">Available</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">100%</span>
+                <div class="stat-label">Anonymous</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">Safe</span>
+                <div class="stat-label">Environment</div>
+            </div>
+        </div>
+
+        <!-- Features List -->
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-user-secret feature-icon"></i>
+                <span>Connect with fellow students anonymously</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-comments feature-icon"></i>
+                <span>Choose between 1-on-1 or group conversations</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-brain feature-icon"></i>
+                <span>Discuss topics like academics, relationships, or anxiety</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shield-alt feature-icon"></i>
+                <span>Safe space with pseudonymous identities</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-clock feature-icon"></i>
+                <span>Messages automatically deleted after 7 days</span>
+            </div>
+        </div>
+
+        <!-- Start Chat Button -->
+        <button class="start-btn" onclick="startChat()" aria-label="Start anonymous chat">
+            <i class="fas fa-arrow-right" style="margin-right: 10px;"></i>Start Anonymous Chat
+        </button>
+
+        <!-- Privacy Note -->
+        <div class="privacy-note">
+            <strong><i class="fas fa-lock"></i>Privacy First</strong>
+            <p>We use pseudonymous identities to protect your privacy. No personal information is required. All conversations are temporary. If you need immediate professional help, please contact your counselor or emergency services.</p>
+        </div>
+    </div>
+
+    <script>
+        function startChat() {
+            // Redirect to the chat setup page
+            window.location.href = '/chat';
+        }
+
+        // Animate features
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.style.opacity = '0';
+                    feature.style.transform = 'translateY(20px)';
+                    feature.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        feature.style.opacity = '1';
+                        feature.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+
+</html>
